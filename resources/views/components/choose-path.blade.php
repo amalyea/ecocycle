@@ -47,7 +47,7 @@
                         in someone else's life.
                     </p>
 
-                    <a href="#donation"
+                    <a href="{{ auth()->check() ? route('dashboard') : route('register') }}"
                        class="mt-8 inline-flex items-center gap-3 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-white transition hover:bg-leaf">
                         Explore Donation
                         <span>→</span>
@@ -81,7 +81,7 @@
                         creative upcycling with local craftsmen.
                     </p>
 
-                    <a href="#upcycle"
+                    <a href="{{ auth()->check() ? route('dashboard') : route('register') }}"
                        class="mt-8 inline-flex items-center gap-3 rounded-full border border-forest px-7 py-3.5 text-sm font-bold text-forest transition hover:bg-forest hover:text-white">
                         Explore Upcycling
                         <span>→</span>

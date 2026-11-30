@@ -24,8 +24,7 @@
             {{-- CTA Buttons --}}
             <div class="mt-9 flex flex-wrap gap-4">
 
-                <a href="#get-started"
-                   class="rounded-full bg-forest px-8 py-4 text-sm font-bold text-white shadow-lg shadow-forest/10 transition hover:-translate-y-1 hover:bg-leaf">
+<a href="{{ auth()->check() ? route('dashboard') : route('register') }}"                   class="rounded-full bg-forest px-8 py-4 text-sm font-bold text-white shadow-lg shadow-forest/10 transition hover:-translate-y-1 hover:bg-leaf">
                     Start Recycling
                     <span class="ml-2">→</span>
                 </a>

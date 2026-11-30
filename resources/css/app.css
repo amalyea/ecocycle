@@ -1,20 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-
-@import 'tailwindcss';
-
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
-
-@theme {
-    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
-
-    --color-forest: #203D2B;
-    --color-leaf: #426B49;
-    --color-sage: #A7B99A;
-    --color-mint: #E9EFE4;
-    --color-cream: #F7F7F1;
-    --color-sand: #D9CBB7;
-    --color-charcoal: #343B35;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
