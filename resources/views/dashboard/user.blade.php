@@ -87,7 +87,7 @@
     <div class="flex items-center justify-between">
         <h2 class="font-bold text-forest">Clothing history</h2>
         {{-- TODO: point to the upload route when the Donation module is ready --}}
-        <a href="#" class="rounded-full border border-forest/20 px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-mint">
+        <a href="{{ route('donations.create') }}" class="rounded-full border border-forest/20 px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-mint">
             Upload clothes
         </a>
     </div>
