@@ -34,6 +34,8 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            // Public sign-up can only create donors or craftsmen (never admins)
+            'role' => ['required', 'in:donor,craftsman'],
         ]);
 
         $user = User::create([
@@ -42,10 +44,13 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
+        // "role" is not mass-assignable on purpose, so set it explicitly
+        $user->forceFill(['role' => $request->role])->save();
+
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect()->intended(route('dashboard', absolute: false));
     }
 }

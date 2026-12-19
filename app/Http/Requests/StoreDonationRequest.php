@@ -19,22 +19,21 @@ class StoreDonationRequest extends FormRequest
 
         return [
             // Clothing information (stored in items)
+            'name'          => ['nullable', 'string', 'max:100'],
             'photo'         => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'category'      => ['required', Rule::in(array_keys(config('ecocycle.categories')))],
             'material'      => ['required', Rule::in(array_keys(config('ecocycle.materials')))],
             'weight_kg'     => ['required', 'numeric', 'min:0.05', 'max:50'],
 
-            // AI result (sent by the browser; empty if the model is unavailable)
+            // AI result (sent by the browser). It decides the path automatically.
+            // Empty when the model could not run -> the admin decides.
             'ai_prediction' => ['nullable', Rule::in($conditions)],
             'ai_confidence' => ['nullable', 'required_with:ai_prediction', 'numeric', 'min:0', 'max:100'],
 
-            // Final condition: the user accepts or corrects the AI prediction
-            'condition'     => ['required', Rule::in($conditions)],
-
-            // Handover details, required only for wearable clothing
+            // Handover details, required only when the AI says "wearable"
             'phone'         => ['nullable', 'string', 'max:30'],
-            'city'          => ['required_if:condition,wearable', 'nullable', 'string', 'max:100'],
-            'method'        => ['required_if:condition,wearable', 'nullable', Rule::in(array_keys(config('ecocycle.donation_methods')))],
+            'city'          => ['required_if:ai_prediction,wearable', 'nullable', 'string', 'max:100'],
+            'method'        => ['required_if:ai_prediction,wearable', 'nullable', Rule::in(array_keys(config('ecocycle.donation_methods')))],
             'notes'         => ['nullable', 'string', 'max:1000'],
         ];
     }
@@ -48,9 +47,12 @@ class StoreDonationRequest extends FormRequest
         ];
     }
 
-    public function messages(): array
+        public function messages(): array
     {
         return [
+            // "uploaded" = the server refused the file (usually bigger than PHP's upload_max_filesize)
+            'photo.uploaded'     => 'The photo could not be uploaded, probably because it is too large. Please choose a smaller photo.',
+            'photo.max'          => 'The photo must be 5 MB or smaller.',
             'city.required_if'   => 'Please enter your city or location for wearable donations.',
             'method.required_if' => 'Please choose how you want to hand over your donation.',
         ];

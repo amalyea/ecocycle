@@ -12,8 +12,8 @@ class HomeController extends Controller
         return view('home.home', [
             'impact' => [
                 'items' => ImpactLog::count(),
-                'water' => ImpactLog::sum('liter_air'),
-                'co2'   => ImpactLog::sum('kg_co2'),
+                'water' => ImpactLog::sum('water_saved'),
+                'co2'   => ImpactLog::sum('co2_reduced'),
             ],
         ]);
     }

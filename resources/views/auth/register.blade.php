@@ -29,6 +29,23 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
+        <fieldset>
+            <legend class="block text-sm font-semibold text-forest">I want to join as</legend>
+            <div class="mt-2 grid grid-cols-2 gap-3">
+                @foreach (['donor' => ['Donor', 'Upload clothes'], 'craftsman' => ['Craftsman', 'Upcycle clothes']] as $value => [$label, $hint])
+                    <label class="cursor-pointer">
+                        <input type="radio" name="role" value="{{ $value }}" class="peer sr-only" required
+                               @checked(old('role', 'donor') === $value)>
+                        <span class="block rounded-2xl border border-forest/15 bg-white p-4 transition hover:border-sage peer-checked:border-leaf peer-checked:bg-mint peer-checked:ring-1 peer-checked:ring-leaf peer-focus-visible:ring-2 peer-focus-visible:ring-leaf">
+                            <span class="block text-sm font-bold text-forest">{{ $label }}</span>
+                            <span class="block text-xs text-charcoal/60">{{ $hint }}</span>
+                        </span>
+                    </label>
+                @endforeach
+            </div>
+            <x-input-error :messages="$errors->get('role')" class="mt-2" />
+        </fieldset>
+
         <x-primary-button class="w-full">Create account</x-primary-button>
     </form>
 

@@ -7,9 +7,6 @@
 
     <title>{{ config('app.name', 'EcoCycle') }}</title>
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=manrope:400,500,600,700,800&display=swap" rel="stylesheet">
-
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-cream font-sans text-charcoal antialiased">
@@ -17,6 +14,15 @@
 
         {{-- Brand panel --}}
         <div class="relative hidden flex-col justify-between overflow-hidden bg-forest p-12 text-white lg:flex">
+
+            {{-- Foto latar (ganti nama file dengan fotomu) --}}
+            <img src="{{ asset('images/foto7.jpg') }}" alt=""
+                 class="absolute inset-0 h-full w-full object-cover">
+
+            {{-- Lapisan hijau gelap supaya tulisan tetap terbaca.
+                 Makin besar angkanya (misal /85), makin gelap fotonya. --}}
+            <div class="absolute inset-0 bg-forest/75"></div>
+
             <div class="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-sage/20 blur-3xl"></div>
 
             <a href="/" class="relative text-2xl font-extrabold tracking-tight">
@@ -24,11 +30,7 @@
             </a>
 
             <div class="relative">
-                <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-sage">
-                    <span class="h-2 w-2 rounded-full bg-sage"></span>
-                    Sustainable Fashion Movement
-                </span>
-                <h2 class="mt-7 text-5xl font-extrabold leading-tight tracking-tight">
+                <h2 class="text-5xl font-extrabold leading-tight tracking-tight">
                     Give your clothes <span class="text-sage">a second life.</span>
                 </h2>
                 <p class="mt-6 max-w-md leading-8 text-white/70">

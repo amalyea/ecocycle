@@ -2,61 +2,67 @@
 
 /*
 |--------------------------------------------------------------------------
-| EcoCycle Module Settings (Donation)
+| EcoCycle Settings (shared by the Donation, Upcycle and Admin modules)
 |--------------------------------------------------------------------------
 |
-| Central place for values used by the Donation module, so they are not
-| hardcoded inside controllers or Blade views.
+| One place for the values every module uses, so they are not hardcoded
+| inside controllers or Blade views. Category keys must stay in sync with
+| config/impact.php (impact factors are looked up by category key).
 |
 */
 
 return [
 
-    // Disk used to store clothing photos. Default "public" for local development.
-    // When the team decides on the external storage provider, only this env value changes.
+    // Disk for clothing photos. "public" for local development
+    // (run: php artisan storage:link). For Vercel, point this to the
+    // external storage disk the team configures (Supabase / Cloudinary).
     'photo_disk' => env('ECOCYCLE_PHOTO_DISK', 'public'),
 
-    // Teachable Machine model folder URL (must end with "/"),
-    // e.g. https://teachablemachine.withgoogle.com/models/XXXX/
-    // When empty, the AI step is skipped and the item is sent to admin review.
+    // Teachable Machine model folder URL (must contain model.json + metadata.json).
+    // Empty = use the model bundled in public/models/clothing/.
     'tm_model_url' => env('TM_MODEL_URL'),
 
-    // AI predictions below this confidence (in %) are sent to admin review (guideline rule).
+    'admin' => [
+        'name'     => env('ECOCYCLE_ADMIN_NAME', 'Admin EcoCycle'),
+        'email'    => env('ECOCYCLE_ADMIN_EMAIL'),
+        'password' => env('ECOCYCLE_ADMIN_PASSWORD'),
+    ],
+
+    // AI predictions below this confidence (%) go to admin review.
     'review_threshold' => 70,
 
-    // Condition keys used by the form => value stored in items.ai_prediction.
-    // Stored values follow the existing data in DatabaseSeeder ("Layak Pakai" / "Rusak").
+    // Condition key => value stored in items.ai_prediction and ai_review_logs.
     'conditions' => [
-        'wearable' => 'Layak Pakai',
-        'damaged'  => 'Rusak',
+        'wearable' => 'Wearable',
+        'damaged'  => 'Damaged',
     ],
 
     // Teachable Machine class names that map to each condition key (case-insensitive).
-    // Adjust to the class names used when the model was trained.
+    // The bundled model (public/models/clothing/metadata.json) uses "wearable" / "damaged".
     'model_labels' => [
-        'wearable' => ['Wearable', 'Layak Pakai'],
-        'damaged'  => ['Damaged', 'Rusak'],
+        'wearable' => ['wearable', 'layak pakai'],
+        'damaged'  => ['damaged', 'rusak'],
     ],
 
-    // Stored value => English label. Stored values follow DatabaseSeeder
-    // (they are also the keys used for environmental impact factors).
+    // Stored key => label shown in the UI.
     'categories' => [
-        'Kaos'    => 'T-shirt',
-        'Kemeja'  => 'Shirt',
-        'Celana'  => 'Trousers',
-        'Jeans'   => 'Jeans',
-        'Jaket'   => 'Jacket',
-        'Sweater' => 'Sweater',
+        'tshirt'   => 'T-shirt',
+        'shirt'    => 'Shirt',
+        'trousers' => 'Trousers',
+        'jeans'    => 'Jeans',
+        'jacket'   => 'Jacket',
+        'sweater'  => 'Sweater',
     ],
 
     'materials' => [
-        'Katun'     => 'Cotton',
-        'Denim'     => 'Denim',
-        'Poliester' => 'Polyester',
-        'Wol'       => 'Wool',
+        'cotton'    => 'Cotton',
+        'denim'     => 'Denim',
+        'polyester' => 'Polyester',
+        'wool'      => 'Wool',
+        'other'     => 'Other / mixed',
     ],
 
-    // Handover methods for wearable donations (from the "Preferred Method" field).
+    // Handover methods for wearable donations.
     'donation_methods' => [
         'dropoff' => 'Drop-off at collection point',
         'pickup'  => 'Pickup from my location',

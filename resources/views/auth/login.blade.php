@@ -4,6 +4,7 @@
 
     <x-auth-session-status class="mt-6" :status="session('status')" />
 
+
     <form method="POST" action="{{ route('login') }}" class="mt-8 space-y-5">
         @csrf
 
@@ -22,7 +23,7 @@
         <div class="flex items-center justify-between">
             <label for="remember_me" class="inline-flex items-center gap-2">
                 <input id="remember_me" type="checkbox" name="remember"
-                       class="rounded border-forest/30 text-leaf shadow-sm focus:ring-leaf">
+                       class="h-4 w-4 rounded border border-forest/30 accent-leaf">
                 <span class="text-sm text-charcoal">Remember me</span>
             </label>
 

@@ -8,10 +8,12 @@ use Illuminate\View\View;
 class AppLayout extends Component
 {
     /**
-     * Get the view / contents that represents the component.
+     * Slot-based layout used by <x-app-layout> (profile pages).
+     * Named "layouts.account" because layouts/app.blade.php is the
+     * @yield-based public layout used by the landing and upcycle pages.
      */
     public function render(): View
     {
-        return view('layouts.app');
+        return view('layouts.account');
     }
 }

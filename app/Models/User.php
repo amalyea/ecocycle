@@ -3,19 +3,59 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Support\StorageUrl;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var list<string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    // Profile photo URL, or null when the user has no photo (then the initial is shown)
+    public function getAvatarUrlAttribute(): ?string
+    {
+        if (! $this->avatar_path) {
+            return null;
+        }
+
+        return StorageUrl::resolve(Storage::disk(config('ecocycle.photo_disk'))->url($this->avatar_path));
+    }
+
+    public function items()
+    {
+        return $this->hasMany(Item::class);
+    }
+
+    // Workshop profile (only for users with role "craftsman")
+    public function craftsman()
+    {
+        return $this->hasOne(Craftsman::class);
+    }
 
     /**
      * Get the attributes that should be cast.
@@ -30,5 +70,3 @@ class User extends Authenticatable
         ];
     }
 }
-
-

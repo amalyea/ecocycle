@@ -9,11 +9,11 @@
         </div>
 
         <div class="flex items-center gap-6 text-sm font-medium text-charcoal">
-            <a href="/#about" class="transition hover:text-leaf">About Us</a>
+            <!-- <a href="/#about" class="transition hover:text-leaf">About Us</a>
             <a href="/#how-it-works" class="transition hover:text-leaf">How It Works</a>
-            <a href="/#impact" class="transition hover:text-leaf">Our Impact</a>
+            <a href="/#impact" class="transition hover:text-leaf">Our Impact</a> -->
         </div>
 
-        <p class="text-xs text-charcoal/60">© {{ date('Y') }} EcoCycle. Web Programming Project, Group 3.</p>
+        <p class="text-xs text-charcoal/60">© {{ date('Y') }} EcoCycle</p>
     </div>
 </footer>

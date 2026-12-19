@@ -11,43 +11,56 @@
     ];
 @endphp
 
+<x-back-link :href="url('/')" label="Back to home" class="mb-6" />
+
 {{-- Heading --}}
-<span class="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-xs font-bold uppercase tracking-wider text-leaf">
+<div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+<div>
+<!-- <span class="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-xs font-bold uppercase tracking-wider text-leaf">
     <span class="h-2 w-2 rounded-full bg-leaf"></span>
     Your impact
-</span>
-<h1 class="mt-5 text-4xl font-extrabold tracking-tight text-forest md:text-5xl">
-    Hello, {{ Str::before(auth()->user()->name, ' ') }}.
+</span> -->
+<h1 class="mt-5 text-3xl font-extrabold tracking-tight text-forest sm:text-4xl md:text-5xl">
+    Hello, {{ Str::before(auth()->user()->name, ' ') ?: auth()->user()->name }}.
 </h1>
 <p class="mt-3 max-w-xl text-charcoal">
     See the real difference your clothes have made through EcoCycle.
 </p>
+</div>
+@if (auth()->user()->role === 'donor')
+    <a href="{{ route('donations.create') }}"
+       class="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-forest/10 transition hover:bg-leaf">
+        Upload clothes <span>→</span>
+    </a>
+@endif
+</div>
 
 {{-- 1. Summary cards --}}
 <section class="mt-10 grid gap-5 md:grid-cols-3">
-    <div class="rounded-3xl bg-forest p-7 text-white shadow-lg shadow-forest/10">
+    <div class="rounded-3xl bg-forest p-6 text-white sm:p-7 shadow-lg shadow-forest/10">
         <p class="text-sm text-white/70">CO₂ saved</p>
-        <p class="mt-3 text-4xl font-extrabold">
+        <p class="mt-3 text-3xl font-extrabold sm:text-4xl">
             {{ $fmt($summary['co2']) }} <span class="text-lg font-semibold text-sage">kg</span>
         </p>
     </div>
-    <div class="rounded-3xl border border-mint bg-white p-7 shadow-sm">
+    <div class="rounded-3xl border border-mint bg-white p-5 shadow-sm sm:p-7">
         <p class="text-sm text-charcoal/60">Water saved</p>
-        <p class="mt-3 text-4xl font-extrabold text-forest">
+        <p class="mt-3 text-3xl font-extrabold sm:text-4xl text-forest">
             {{ $fmt($summary['air']) }} <span class="text-lg font-semibold text-leaf">liters</span>
         </p>
     </div>
-    <div class="rounded-3xl border border-mint bg-white p-7 shadow-sm">
+    <div class="rounded-3xl border border-mint bg-white p-5 shadow-sm sm:p-7">
         <p class="text-sm text-charcoal/60">Clothes given a second life</p>
-        <p class="mt-3 text-4xl font-extrabold text-forest">
+        <p class="mt-3 text-3xl font-extrabold sm:text-4xl text-forest">
             {{ $summary['items'] }} <span class="text-lg font-semibold text-leaf">items</span>
         </p>
+        <p class="mt-1 text-xs text-charcoal/50">Completed, out of {{ $summary['uploaded'] }} uploaded</p>
     </div>
 </section>
 
 {{-- 2. Charts --}}
 <section class="mt-5 grid gap-5 lg:grid-cols-3">
-    <div class="rounded-3xl border border-mint bg-white p-7 shadow-sm lg:col-span-2">
+    <div class="rounded-3xl border border-mint bg-white p-5 shadow-sm sm:p-7 lg:col-span-2">
         <h2 class="font-bold text-forest">Monthly impact trend</h2>
         <div class="mt-5 flex h-64 items-center justify-center">
             @if ($trend['labels']->isEmpty())
@@ -58,7 +71,7 @@
         </div>
     </div>
 
-    <div class="rounded-3xl border border-mint bg-white p-7 shadow-sm">
+    <div class="rounded-3xl border border-mint bg-white p-5 shadow-sm sm:p-7">
         <h2 class="font-bold text-forest">Clothing categories</h2>
         <div class="mt-5 flex h-64 items-center justify-center">
             @if ($categories->isEmpty())
@@ -70,26 +83,15 @@
     </div>
 </section>
 
-{{-- 3. Certificate (placeholder until Stage 6) --}}
-<section class="mt-5 flex flex-col justify-between gap-4 rounded-3xl bg-mint p-7 sm:flex-row sm:items-center">
-    <div>
-        <h2 class="font-bold text-forest">Impact certificate</h2>
-        <p class="mt-1 text-sm text-charcoal">Download a certificate with the total CO₂ and water you have saved.</p>
-    </div>
-    <button id="btnCertificate" type="button"
-            class="rounded-full bg-forest px-7 py-3 text-sm font-bold text-white transition hover:bg-leaf">
-        Download certificate
-    </button>
-</section>
-
 {{-- 4. History table --}}
-<section class="mt-5 rounded-3xl border border-mint bg-white p-7 shadow-sm">
-    <div class="flex items-center justify-between">
+<section class="mt-5 rounded-3xl border border-mint bg-white p-5 shadow-sm sm:p-7">
+    <div class="flex flex-wrap items-center justify-between gap-3">
         <h2 class="font-bold text-forest">Clothing history</h2>
-        {{-- TODO: point to the upload route when the Donation module is ready --}}
-        <a href="{{ route('donations.create') }}" class="rounded-full border border-forest/20 px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-mint">
-            Upload clothes
-        </a>
+        @if (auth()->user()->role === 'donor')
+            <a href="{{ route('donations.create') }}" class="rounded-full border border-forest/20 px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-mint">
+                Upload clothes
+            </a>
+        @endif
     </div>
 
     <div class="mt-5 overflow-x-auto">
@@ -109,13 +111,24 @@
                     @php [$label, $cls] = $badge[$item->status] ?? [$item->status, 'bg-mint text-charcoal']; @endphp
                     <tr class="border-b border-mint/70">
                         <td class="whitespace-nowrap py-3 pr-4">{{ $item->created_at->translatedFormat('d M Y') }}</td>
-                        <td class="pr-4">{{ $item->category }}</td>
-                        <td class="pr-4">{{ $item->material }}</td>
+                        <td class="pr-4">
+                            @if (auth()->user()->role === 'donor')
+                                <a href="{{ route('donations.show', $item) }}" class="font-semibold text-forest underline-offset-4 hover:text-leaf hover:underline">{{ $item->category_label }}</a>
+                            @else
+                                {{ $item->category_label }}
+                            @endif
+                        </td>
+                        <td class="pr-4">{{ $item->material_label ?? '–' }}</td>
                         <td class="pr-4">
                             <span class="whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold {{ $cls }}">{{ $label }}</span>
+                            {{-- Progress inside the path (donation_claims / upcycle_requests status) --}}
+                            @php $step = $item->status === 'donation' ? $item->donationClaim : ($item->status === 'upcycle' ? $item->upcycleRequest : null); @endphp
+                            @if ($step)
+                                <span class="mt-1 block whitespace-nowrap text-xs {{ $step->status === 'completed' ? 'font-semibold text-leaf' : 'text-charcoal/60' }}">{{ $step->status_label }}</span>
+                            @endif
                         </td>
-                        <td class="pr-4 text-right">{{ $item->impactLog ? $fmt($item->impactLog->kg_co2) : '–' }}</td>
-                        <td class="text-right">{{ $item->impactLog ? $fmt($item->impactLog->liter_air) : '–' }}</td>
+                        <td class="pr-4 text-right">{{ $item->impactLog ? $fmt($item->impactLog->co2_reduced) : '–' }}</td>
+                        <td class="text-right">{{ $item->impactLog ? $fmt($item->impactLog->water_saved) : '–' }}</td>
                     </tr>
                 @empty
                     <tr>
@@ -141,13 +154,16 @@
         data: {
             labels: @json($trend['labels']),
             datasets: [
-                { label: 'CO₂ (kg)', data: @json($trend['co2']), borderColor: palette.forest, backgroundColor: palette.forest, tension: 0.35 },
+                { label: 'CO₂ (kg)', data: @json($trend['co2']), borderColor: palette.forest, backgroundColor: palette.forest, tension: 0.35, yAxisID: 'y' },
                 { label: 'Water (liters)', data: @json($trend['air']), borderColor: palette.leaf, backgroundColor: palette.leaf, tension: 0.35, yAxisID: 'y1' }
             ]
         },
         options: {
             maintainAspectRatio: false,
-            scales: { y1: { position: 'right', grid: { drawOnChartArea: false } } }
+            scales: {
+                y: { position: 'left', beginAtZero: true, title: { display: true, text: 'kg CO₂' } },
+                y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'liters' } }
+            }
         }
     });
     @endif
@@ -165,10 +181,5 @@
         options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
     });
     @endif
-
-    // Placeholder: replace with html2canvas certificate generation (Stage 6)
-    document.getElementById('btnCertificate').addEventListener('click', () => {
-        alert('The certificate feature is coming in Stage 6.');
-    });
 </script>
 @endpush

@@ -1,4 +1,4 @@
-@extends('layouts.landingpage')
+@extends('layouts.app')
 
 @section('title', 'EcoCycle | Give Your Clothes a Second Life')
 

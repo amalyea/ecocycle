@@ -1,47 +1,54 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\ImpactLog;
 use App\Models\Item;
+use App\Models\UpcycleRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class DashboardController extends Controller
 {
-    // Arahkan ke dashboard sesuai role
+    // Send the user to the dashboard that matches their role
     public function index(Request $request)
     {
-        return $request->user()->role === 'admin'
-            ? redirect()->route('dashboard.admin')
-            : redirect()->route('dashboard.user');
+        return match ($request->user()->role) {
+            'admin'     => redirect()->route('dashboard.admin'),
+            'craftsman' => redirect()->route('craftsman.requests.index'),
+            default     => redirect()->route('dashboard.user'),
+        };
     }
 
     public function user(Request $request)
     {
         $uid = $request->user()->id;
 
-        $logs = ImpactLog::whereHas('item', fn ($q) => $q->where('user_id', $uid))->get();
+        $logs = ImpactLog::where('user_id', $uid)->get();
 
         $summary = [
-            'co2'   => $logs->sum('kg_co2'),
-            'air'   => $logs->sum('liter_air'),
-            'items' => Item::where('user_id', $uid)->count(),
+            'co2'   => $logs->sum('co2_reduced'),
+            'air'   => $logs->sum('water_saved'),
+            // Same meaning as the landing page: only items that completed their journey
+            'items' => $logs->count(),
+            'uploaded' => Item::where('user_id', $uid)->count(),
         ];
 
-        // Tren bulanan (6 bulan terakhir), dihitung di PHP supaya jalan di Postgres & MySQL
+        // Monthly trend (last 6 months), grouped in PHP so it works on MySQL and PostgreSQL
         $monthly = $logs->groupBy(fn ($l) => $l->created_at->format('Y-m'))->sortKeys()->take(-6);
         $trend = [
             'labels' => $monthly->keys()->map(fn ($k) => \Carbon\Carbon::createFromFormat('Y-m', $k)->translatedFormat('M Y'))->values(),
-            'co2'    => $monthly->map->sum('kg_co2')->values(),
-            'air'    => $monthly->map->sum('liter_air')->values(),
+            'co2'    => $monthly->map->sum('co2_reduced')->values(),
+            'air'    => $monthly->map->sum('water_saved')->values(),
         ];
 
         $categories = Item::where('user_id', $uid)
             ->select('category', DB::raw('count(*) as total'))
-            ->groupBy('category')->pluck('total', 'category');
+            ->groupBy('category')->pluck('total', 'category')
+            ->mapWithKeys(fn ($total, $key) => [config("ecocycle.categories.$key", ucfirst($key)) => $total]);
 
-        $items = Item::with('impactLog')->where('user_id', $uid)->latest()->paginate(5);
+        $items = Item::with('impactLog', 'donationClaim', 'upcycleRequest')->where('user_id', $uid)->latest()->paginate(5);
 
         return view('dashboard.user', compact('summary', 'trend', 'categories', 'items'));
     }
@@ -53,11 +60,14 @@ class DashboardController extends Controller
             'flagged'  => Item::where('status', 'pending_review')->count(),
             'donation' => Item::where('status', 'donation')->count(),
             'upcycle'  => Item::where('status', 'upcycle')->count(),
-            'air'      => ImpactLog::sum('liter_air'),
-            'co2'      => ImpactLog::sum('kg_co2'),
+            // Work waiting for someone: donations to hand over, upcycle requests not finished
+            'donations_open' => Item::where('status', 'donation')->whereDoesntHave('impactLog')->count(),
+            'upcycle_open'   => UpcycleRequest::whereIn('status', ['pending', 'accepted', 'in_progress'])->count(),
+            'air'      => ImpactLog::sum('water_saved'),
+            'co2'      => ImpactLog::sum('co2_reduced'),
         ];
 
-        // Statistik akurasi AI dari tabel ai_review_logs (Tahap 7)
+        // AI accuracy statistics from ai_review_logs (Stage 7)
         $ai = ['total' => 0, 'override' => 0, 'accepted_pct' => null];
         if (Schema::hasTable('ai_review_logs')) {
             $ai['total'] = DB::table('ai_review_logs')->count();
