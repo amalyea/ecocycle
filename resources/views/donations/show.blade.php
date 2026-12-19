@@ -37,14 +37,14 @@
     $done = fn (?string $status, array $statuses) => in_array($status, $statuses, true);
     if ($item->status === 'donation') {
         $steps = [
-            ['Uploaded and sorted by AI', true, $item->created_at->translatedFormat('d M Y')],
+            ['Uploaded', true, $item->created_at->translatedFormat('d M Y')],
             ['Handover scheduled', $done($claim?->status, ['scheduled', 'completed']) || (bool) $impact, $claim ? ($methods[$claim->method] ?? $claim->method).' · '.$claim->city : null],
             ['Donation received', (bool) $impact, $claim?->completed_at?->translatedFormat('d M Y')],
         ];
     } elseif ($item->status === 'upcycle') {
         $steps = [
-            ['Uploaded and sorted by AI', true, $item->created_at->translatedFormat('d M Y')],
-            ['Accepted by a craftsman', $done($upcycle?->status, ['accepted', 'in_progress', 'completed']), $upcycle?->craftsman?->workshop_name],
+            ['Uploaded', true, $item->created_at->translatedFormat('d M Y')],
+            ['Accepted', $done($upcycle?->status, ['accepted', 'in_progress', 'completed']), $upcycle?->craftsman?->workshop_name],
             ['Being upcycled', $done($upcycle?->status, ['in_progress', 'completed']), null],
             ['New product finished', $upcycle?->status === 'completed', $upcycle?->product_name],
         ];
