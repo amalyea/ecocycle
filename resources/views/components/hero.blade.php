@@ -1,16 +1,11 @@
 
 <section class="relative overflow-hidden bg-cream">
-    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24 lg:px-12">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 py-6 md:grid-cols-2 md:py-10 lg:px-12">
 
         {{-- LEFT: Hero Content --}}
         <div class="relative z-10">
 
-            <!-- <span class="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-xs font-bold uppercase tracking-wider text-leaf">
-                <span class="h-2 w-2 rounded-full bg-leaf"></span>
-                Sustainable Fashion Movement
-            </span> -->
-
-            <h1 class="mt-7 text-5xl font-extrabold leading-tight tracking-tight text-forest md:text-6xl lg:text-7xl">
+            <h1 class="text-5xl font-extrabold leading-tight tracking-tight text-forest md:text-6xl lg:text-7xl">
                 Give Your Clothes
                 <span class="text-leaf">a Second Life.</span>
             </h1>
@@ -35,20 +30,6 @@
 
             </div>
 
-            <!-- {{-- Small Supporting Text --}}
-            <div class="mt-12 flex items-center gap-4">
-                <div class="flex -space-x-3">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-cream bg-sage text-sm">🌱</div>
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-cream bg-sand text-sm">♻️</div>
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-cream bg-mint text-sm">🌍</div>
-                </div>
-
-                <p class="text-xs leading-5 text-charcoal">
-                    Small actions, <br>
-                    <span class="font-bold text-forest">meaningful impact.</span>
-                </p>
-            </div> -->
-
         </div>
 
         {{-- RIGHT: Hero Image --}}
@@ -63,16 +44,6 @@
                     class="h-[420px] w-full object-cover md:h-[560px]"
                 >
             </div>
-
-            <!-- {{-- Floating Information Card --}}
-            <div class="absolute -bottom-6 -left-5 rounded-2xl border border-white/60 bg-white p-5 shadow-xl md:-left-10">
-                <p class="text-xs font-medium text-gray-500">
-                    Every piece matters
-                </p>
-                <p class="mt-1 text-lg font-extrabold text-forest">
-                    Wear. Reuse. Renew.
-                </p>
-            </div> -->
 
         </div>
 

@@ -12,15 +12,12 @@
 <body class="bg-cream font-sans text-charcoal antialiased">
     <div class="grid min-h-screen lg:grid-cols-2">
 
-        {{-- Brand panel --}}
         <div class="relative hidden flex-col justify-between overflow-hidden bg-forest p-12 text-white lg:flex">
 
-            {{-- Foto latar (ganti nama file dengan fotomu) --}}
+            {{-- Foto latar--}}
             <img src="{{ asset('images/foto7.jpg') }}" alt=""
                  class="absolute inset-0 h-full w-full object-cover">
 
-            {{-- Lapisan hijau gelap supaya tulisan tetap terbaca.
-                 Makin besar angkanya (misal /85), makin gelap fotonya. --}}
             <div class="absolute inset-0 bg-forest/75"></div>
 
             <div class="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-sage/20 blur-3xl"></div>

@@ -15,17 +15,10 @@
 
     <x-flash class="mb-6" />
 
-    <!-- <span class="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-xs font-bold uppercase tracking-wider text-leaf">
-        <span class="h-2 w-2 rounded-full bg-leaf"></span>
-        Craftsman
-    </span> -->
     <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-forest sm:text-4xl">
         {{ $craftsman ? 'Your workshop' : 'Set up your workshop' }}
     </h1>
-    <p class="mt-3 max-w-xl text-charcoal">
-        Tell donors who you are, and choose the materials you work with. We use them to show you matching clothes first.
-    </p>
-
+    
     <form method="POST" action="{{ route('craftsman.profile.update') }}"
           class="mt-8 space-y-6 rounded-3xl border border-mint bg-white p-5 shadow-sm sm:p-8">
         @csrf

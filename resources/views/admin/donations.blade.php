@@ -15,14 +15,7 @@
 
 <x-flash class="mb-6" />
 
-<span class="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-xs font-bold uppercase tracking-wider text-leaf">
-    <span class="h-2 w-2 rounded-full bg-leaf"></span>
-    Admin
-</span>
 <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-forest sm:text-4xl md:text-5xl">Donations</h1>
-<p class="mt-3 max-w-2xl text-charcoal">
-    Arrange the handover of wearable clothes. Mark a donation as completed once it is received: the donor's impact is recorded at that moment.
-</p>
 
 {{-- Tabs --}}
 <div class="mt-8 inline-flex rounded-full border border-forest/15 bg-white p-1 text-sm font-semibold">

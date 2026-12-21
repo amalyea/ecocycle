@@ -13,7 +13,7 @@
 
     @include('components.navbar')
 
-    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-12 lg:py-14">
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-5 lg:px-12 lg:py-6">
         @yield('content')
     </main>
 

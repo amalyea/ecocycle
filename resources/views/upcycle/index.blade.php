@@ -5,7 +5,7 @@
 @section('content')
     @include('components.navbar')
 
-    <section class="py-10 sm:py-14 lg:py-20">
+    <section class="py-4 sm:py-5 lg:py-6">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <x-back-link :href="route('dashboard')" label="Back to dashboard" class="mb-6" />
 
@@ -24,7 +24,7 @@
             </p>
 
             {{-- How it works --}}
-            <div class="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            <div class="mt-3 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                 @foreach ([
                     ['1', 'Upload your clothes', 'Share a photo and details. Our AI checks the condition.'],
                     ['2', 'A craftsman accepts', 'Damaged items are sent to a local craftsman.'],
@@ -86,7 +86,6 @@
                    class="mt-5 inline-block w-full rounded-full bg-[#F7F7F1] px-6 py-3 text-sm font-medium text-[#203D2B] transition hover:bg-mint sm:w-auto">
                     {{ $ctaLabel }}
                 </a>
-                <p class="mt-3 text-xs text-white/60">Our AI checks the photo first, so wearable pieces can still be donated.</p>
             </div>
 
         </div>

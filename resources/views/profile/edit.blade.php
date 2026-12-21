@@ -5,7 +5,7 @@
             <span class="h-2 w-2 rounded-full bg-leaf"></span>
             Account
         </span> --}}
-        <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-forest sm:text-4xl md:text-5xl">Profile</h1>
+        <h1 class="text-3xl font-extrabold tracking-tight text-forest sm:text-4xl md:text-5xl">Profile</h1>
     </x-slot>
 
     @php

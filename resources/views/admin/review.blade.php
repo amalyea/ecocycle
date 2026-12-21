@@ -13,16 +13,9 @@
 <div class="mx-auto max-w-5xl">
     <x-back-link :href="route('dashboard.admin')" label="Back to admin dashboard" class="mb-6" />
 
-    <span class="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-xs font-bold uppercase tracking-wider text-leaf">
-        <span class="h-2 w-2 rounded-full bg-leaf"></span>
-        Admin review
-    </span>
     <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-forest sm:text-4xl">
         {{ $item->name ?: $item->category_label }} <span class="text-charcoal/40">#{{ $item->id }}</span>
     </h1>
-    <p class="mt-3 max-w-2xl text-charcoal">
-        Check the photo, then confirm or correct the AI prediction. Your decision is saved in the AI review log.
-    </p>
 
     <section class="mt-8 grid gap-5 md:grid-cols-5">
         {{-- Photo --}}

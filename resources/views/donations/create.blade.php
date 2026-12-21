@@ -11,13 +11,9 @@
 
 {{-- Heading band --}}
 <section class="rounded-[2rem] bg-forest px-5 pb-36 pt-10 text-center text-white sm:px-6 sm:pb-40 sm:pt-14 md:pt-16">
-    <!-- <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-sage">
-        <span class="h-2 w-2 rounded-full bg-sage"></span>
-        Donate or upcycle
-    </span> -->
     <h1 class="mt-6 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">Upload your clothes</h1>
     <p class="mx-auto mt-4 max-w-xl leading-8 text-white/70">
-        Just add a photo. Our AI sorts it automatically: wearable clothes go to donation, damaged ones go to upcycling.
+        Add a photo. We sort it automatically: wearable clothes go to donation, damaged ones go to upcycling.
     </p>
 </section>
 
@@ -53,10 +49,6 @@
                     <input id="account_email" type="email" value="{{ $user->email }}" readonly class="mt-2 {{ $readonly }}">
                 </div>
             </div>
-            <p class="mt-2 text-xs text-charcoal/60">
-                Taken from your account. You can change them in
-                <a href="{{ route('profile.edit') }}" class="font-semibold text-leaf hover:text-forest">your profile</a>.
-            </p>
         </fieldset>
 
         {{-- 02. Clothing + automatic AI classification --}}
@@ -126,15 +118,10 @@
             </div>
 
             {{-- AI result: read-only, the AI decides the path automatically --}}
-            <div class="mt-6 rounded-2xl bg-mint p-5 sm:p-6" aria-live="polite">
+            <div x-show="aiStatus !== 'idle'" style="display: none;" class="mt-6 rounded-2xl bg-mint p-5 sm:p-6" aria-live="polite">
                 <div class="flex items-start gap-4">
                     <!-- <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-xl">🤖</span> -->
                     <div class="min-w-0 flex-1 text-sm leading-7">
-
-                        {{-- Waiting for a photo --}}
-                        <p x-show="aiStatus === 'idle'" class="text-charcoal">
-                            Upload a photo and our AI will decide whether it goes to donation or upcycling.
-                        </p>
 
                         {{-- Analysing --}}
                         <p x-show="aiStatus === 'loading'" style="display: none;" class="flex items-center gap-2 text-charcoal">
@@ -221,9 +208,6 @@
                               x-bind:disabled="!photoChosen || aiStatus === 'loading'">
                 <span x-text="submitLabel">Upload a photo first</span>
             </x-primary-button>
-            <p class="mt-4 text-center text-sm text-charcoal/60" x-text="footnote">
-                The AI result decides where your clothes go next.
-            </p>
             <a href="{{ route('dashboard') }}" class="mt-3 block text-center text-sm font-semibold text-leaf transition hover:text-forest">Cancel</a>
         </div>
     </form>

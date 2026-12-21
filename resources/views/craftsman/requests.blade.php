@@ -17,14 +17,7 @@
 
 <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
     <div>
-        <span class="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-xs font-bold uppercase tracking-wider text-leaf">
-            <span class="h-2 w-2 rounded-full bg-leaf"></span>
-            {{ $craftsman->workshop_name }}
-        </span>
-        <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-forest sm:text-4xl md:text-5xl">Upcycle queue</h1>
-        <p class="mt-3 max-w-xl text-charcoal">
-            Pick damaged clothes to turn into something new. When you finish, the donor's impact is added automatically.
-        </p>
+        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-forest sm:text-4xl md:text-5xl">Upcycle queue</h1>
     </div>
     <a href="{{ route('craftsman.profile.edit') }}"
        class="inline-flex items-center justify-center rounded-full border border-forest/20 bg-white px-6 py-3 text-sm font-semibold text-forest transition hover:bg-mint">

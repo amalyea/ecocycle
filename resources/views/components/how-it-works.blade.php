@@ -43,7 +43,7 @@
                 <span class="text-leaf">in four steps.</span>
             </h2>
 
-            <p class="mt-5 leading-8 text-charcoal/70">
+            <p class="mt-3 leading-8 text-charcoal/70">
                 Making sustainable fashion easier, one clothing item at a time.
             </p>
         </div>

@@ -8,14 +8,7 @@
 
 <x-flash class="mb-6" />
 
-<span class="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-xs font-bold uppercase tracking-wider text-leaf">
-    <span class="h-2 w-2 rounded-full bg-leaf"></span>
-    Admin
-</span>
 <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-forest sm:text-4xl md:text-5xl">Admin dashboard</h1>
-<p class="mt-3 max-w-xl text-charcoal">
-    Monitor all transactions and review clothing items with uncertain AI predictions.
-</p>
 
 {{-- Stats --}}
 <section class="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">

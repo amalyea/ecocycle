@@ -12,7 +12,7 @@
                 What would you like to do?
             </h2>
 
-            <p class="mt-5 leading-8 text-gray-500">
+            <p class="mt-3 leading-8 text-gray-500">
                 Every piece of clothing has potential.
                 Choose the path that gives yours a better future.
             </p>
@@ -41,7 +41,7 @@
                         Give. Share. Donate.
                     </h3>
 
-                    <p class="mt-4 leading-8 text-gray-500">
+                    <p class="mt-3 leading-8 text-gray-500">
                         Your wearable clothes can find a new home.
                         Share what you no longer need and make a difference
                         in someone else's life.
@@ -75,7 +75,7 @@
                         Create. Transform. Renew.
                     </h3>
 
-                    <p class="mt-4 leading-8 text-gray-500">
+                    <p class="mt-3 leading-8 text-gray-500">
                         Don't throw damaged clothes away.
                         Turn old fabrics into something useful through
                         creative upcycling with local craftsmen.
